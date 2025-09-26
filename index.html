@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stylish Shopping Cart</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #f8f9fa, #e9ecef);
+    }
+    header {
+      background-color: #343a40;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+    #cart-count {
+      background-color: #ffc107;
+      color: #212529;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+    .category {
+      margin: 1rem 2rem;
+      font-size: 1.2rem;
+      color: #495057;
+    }
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding: 1rem 2rem;
+    }
+    .product {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 1rem;
+      width: 220px;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+    .product:hover {
+      transform: scale(1.05);
+    }
+    .product img {
+      width: 100%;
+      border-radius: 6px;
+    }
+    .product h3 {
+      margin: 0.5rem 0;
+      font-size: 1.1rem;
+      color: #212529;
+    }
+    .product button {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .product button:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🛍️ My Shop</h1>
+    <div id="cart-count">Cart: 0</div>
+  </header>
+
+  <div class="category" id="category-title">Category: Electronics</div>
+
+  <div class="products">
+    <div class="product" data-id="1" data-name="Smartphone">
+      <img src="image/phone2.jpg" alt="Smartphone"/>
+      <h3>Smartphone</h3>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+    <div class="product" data-id="2" data-name="Headphones">
+      <img src="image/headphone.jpg" alt="Headphones"/>
+      <h3>Headphones</h3>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+    <div class="product" data-id="3" data-name="Smartwatch">
+      <img src="image/watch2.jpg" alt="Smartwatch"/>
+      <h3>Smartwatch</h3>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  </div>
+
+  <script>
+    const cartCountEl = document.getElementById('cart-count');
+    const addToCartButtons = document.querySelectorAll('.add-to-cart');
+    const categoryTitle = document.getElementById('category-title');
+
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    function updateCartCount() {
+      cartCountEl.textContent = `Cart: ${cart.length}`;
+    }
+
+    function saveCart() {
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    addToCartButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const productEl = button.closest('.product');
+        const product = {
+          id: productEl.dataset.id,
+          name: productEl.dataset.name
+        };
+        cart.push(product);
+        saveCart();
+        updateCartCount();
+      });
+    });
+
+    // SessionStorage: Save last viewed category
+    const currentCategory = 'Electronics';
+    sessionStorage.setItem('lastCategory', currentCategory);
+
+    // Display last viewed category
+    const lastViewed = sessionStorage.getItem('lastCategory');
+    if (lastViewed) {
+      categoryTitle.textContent = `Category: ${lastViewed}`;
+    }
+
+    // Initialize cart count on page load
+    updateCartCount();
+  </script>
+
+</body>
+</html>
